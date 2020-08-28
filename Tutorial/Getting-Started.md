@@ -50,7 +50,7 @@ void Game::update() {}
 ```
 
 `ns::App` constructors can take multiple arguments, like resolution, view width and height, fps, ups.
-Check the [documentation](https://madour.github.io/NasNas/doc/classns_1_1App.html) for more details.
+Check the [documentation](https://madour.github.io/NasNas/doc/classns_1_1App.html#a5b4aee8a2a32359501df326af750c6ec) for more details.
 
 Now, you need to run the application. In `main.cpp`, create an instance of `Game` and call
 its `run()` method.
