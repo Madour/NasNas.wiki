@@ -30,6 +30,7 @@ cmake_minimum_required(VERSION 3.12)
 
 project(NewProject)
 
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY bin)
 
 if (WIN32)
