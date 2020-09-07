@@ -12,7 +12,7 @@ There are 2 ways to use NasNas in your project.
 
 - Make sure you have SFML2 installed
 - Clone the NasNas repository somewhere on your computer
-- Create somewhere else a new folder with the following hierarchy:
+- Create somewhere else a new folder with the following folders:
 
 ```
 NewProject
@@ -22,7 +22,7 @@ NewProject
 
 - Copy `NasNas/cmake` to `NewProject`.
 - Copy `NasNas/include/NasNas` to `NewProject/include`.
-- Copy `NasNas/src/NasNas` to `NewProject/include`.
+- Copy `NasNas/src/NasNas` to `NewProject/src`.
 - Copy the `NasNas.h` file to the `NewProject` folder.
 - Create the following `CMakeLists.txt` file in the `NewProject` folder :
 ```cmake
@@ -53,7 +53,6 @@ add_executable(NewProject
     main.cpp
 )
 
-# Demo game target
 target_include_directories(NewProject PRIVATE include)
 target_link_libraries(NewProject sfml-graphics sfml-audio)
 
