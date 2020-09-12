@@ -107,3 +107,16 @@ Game::Game()
 ```
 
 See the [documentation](https://madour.github.io/NasNas/doc/classns_1_1Config.html) for more informations about `ns::Config`.
+
+
+### Design of the framework
+
+NasNas relies often on smart pointer, which are useful to automatically delete objects when
+they are no more used. To avoid deleting already deleted objects and thus avoid crashes in your 
+application, there are some precautions to take.
+
+If a method name starts with `add`, it means the pointer passed as argument will be managed by the framework.
+It means you must not delete manually that pointer.
+
+Some methods return a raw pointer. Don't do anything fancy with them like deleting or 
+making them shared.
