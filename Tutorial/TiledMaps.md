@@ -47,9 +47,9 @@ Game::Game(){
 Game::update() {
     this->tiled_map.update();
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
-        getCamera("main").move(1, 0);
+        getCamera("main")->move(1, 0);
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
-        getCamera("main").move(0, 1);
+        getCamera("main")->move(0, 1);
     // if (...) ... etc
 }
 ```
