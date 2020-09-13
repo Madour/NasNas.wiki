@@ -56,7 +56,7 @@ spritesheet->addAnim(crouch_anim);
 To play an animation, we need the Spritesheet (we created above), a Sprite and an AnimPlayer.
 
 We already have a spritesheet, so we have to add a `sf::Sprite` and a `ns::AnimPlayer` member
-variables to the Game class.
+variables to the Game class header.
 
 
 ```c++
