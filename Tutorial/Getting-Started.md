@@ -1,7 +1,7 @@
 In this tutorial, we will create a small game to learn how to use NasNas.
 
 > NasNas is built on top of SFML. If you are not familiar with SFML, I suggest
-> you to read its [documentation](https://www.sfml-dev.org/documentation/2.5.1-fr/) and 
+> you to read its [documentation](https://www.sfml-dev.org/documentation/2.5.1/) and 
 > [tutorials](https://www.sfml-dev.org/tutorials/2.5/#graphics-module) first.
 
 ## Creating a basic application
@@ -113,10 +113,10 @@ See the [documentation](https://madour.github.io/NasNas/doc/classns_1_1Config.ht
 
 NasNas relies often on smart pointer, which are useful to automatically delete objects when
 they are no more used. To avoid deleting already deleted objects and thus avoid crashes in your 
-application, there are some precautions to take.
+application, there are some precautions to take :
 
-If a method name starts with `add`, it means the pointer passed as argument will be managed by the framework.
+* If a method name starts with `add`, it means the pointer passed as argument will be managed by the framework.
 It means you must not delete manually that pointer.
 
-Some methods return a raw pointer. Don't do anything fancy with them like deleting or 
+* Some methods return a raw pointer. Don't do anything fancy with them like deleting or 
 making them shared.
