@@ -3,3 +3,6 @@ Welcome to the NasNas wiki!
 1. [[Installation]]
 2. Tutorial
     1. [[Getting Started]]
+    2. [[Scene, Layers and Camera]]
+    3. [[Resource loader and manager]]
+    4. [[Spritesheet and Animation]]

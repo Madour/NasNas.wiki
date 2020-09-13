@@ -39,3 +39,7 @@ A few more things to know about Scene, Layer and Camera :
  - Camera can follow any drawable using `Camera::follow` , you can also specify a frame delay to obtain 
  a smooth movement using `Camera::setFrameDelay` , finally `Camera::setLimitsRectangle` sets a limit.
  
+ For more informations, check the documentation for 
+ [Scene](https://madour.github.io/NasNas/doc/classns_1_1Scene.html), 
+ [Layer](https://madour.github.io/NasNas/doc/classns_1_1Layer.html) and 
+ [Camera](https://madour.github.io/NasNas/doc/classns_1_1Camera.html).
