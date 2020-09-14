@@ -66,9 +66,9 @@ tiled_map.getTileLayer("layer_name")->getTile(10, 5).gid;
 ```
 - Get tilesets data
 ```c++
-tiled_map.allTilesets()[0].firstgid;
-tiled_map.allTilesets()[0].getTexture();
-auto tile_gid = tiled_map.getTileLayer("layer_name").getTile(5, 10).gid;
+tiled_map.allTilesets()[0]->firstgid;
+tiled_map.allTilesets()[0]->getTexture();
+auto tile_gid = tiled_map.getTileLayer("layer_name")->getTile(5, 10).gid;
 tiled_map.getTileTileset(tile_gid)->name;
 // etc
 ```
@@ -78,7 +78,7 @@ tiled_map.getProperty<std::string>("prop_name");
 tiled_map.getTileLayer("layer_name")->getProperty<bool>("prop_name");
 tiled_map.getObjectLayer("layer_name")->getEllipse(5).printProperties();
 tiled_map.getTileLayer("layer_name")->getTile(10, 5).properties->addProperty("prop_name", sf::Color(0, 0, 0));
-tiled_map.allTilesets()[0].getProperty<float>("prop_name");
+tiled_map.allTilesets()[0]->getProperty<float>("prop_name");
 // etc
 ```
 - Get objects shapes
