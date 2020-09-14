@@ -26,7 +26,7 @@ Game::Game(){
     this->tiled_map.loadFromFile("assets/level.tmx");
     
     // iterate over point objects in the coin object layer
-    for (auto& object : this->tiled_map.getObjectLayer("coins").allPoints()) {
+    for (auto& object : this->tiled_map.getObjectLayer("coins")->allPoints()) {
         // do something with the objects
     }
     
