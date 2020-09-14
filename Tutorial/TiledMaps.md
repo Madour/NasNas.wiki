@@ -1,17 +1,17 @@
 > TiledMap is part of the tilemapping module
 
-TiledMap are one of the most common thing we can find in games.
+Tile mapping one of the most common technique we can find in games.
 
-NasNas supports TiledMaps rendering from Tiled tmx files exported in csv format.
+NasNas supports TiledMap rendering from Tiled tmx files exported in csv format.
 
 Almost all Tiled features are implemented, except : 
 - Isometric and hexagonal maps
 - Layers groups
 - Image layers
 - Tile objects in objectsgroups
-- Tile collisions
+- Tile collisions data
 
-These features will be implemented sometime in the future.
+These features will be implemented in future versions.
 
 Loading and drawing a tiled map is effortless in NasNas, let's see an example :
 
@@ -25,7 +25,7 @@ Game::Game(){
     // it has 2 tile layers named bg and front, and an object layer named coins
     this->tiled_map.loadFromFile("assets/level.tmx");
     
-// iterate over point objects in the coin object layer
+    // iterate over point objects in the coin object layer
     for (auto& object : this->tiled_map.getObjectLayer("coins").allPoints()) {
         // do something with the objects
     }
@@ -57,11 +57,37 @@ Game::update() {
 This example will load a Tiled map, draw it on the screen and update its animated tiles.
 Press the arrow keys to move the Camera.
 
-Thing you can do with the loaded tiled map : 
-- Get properties (from map, layer, object, tile or tileset)
+Other things you can do with the loaded tiled map : 
 - Get specific tile data
+```c++
+tiled_map.getTileLayer("layer_name")->getTile(10, 5).flip;
+tiled_map.getTileLayer("layer_name")->getTile(10, 5).gid;
+// etc
+```
 - Get tilesets data
+```c++
+tiled_map.allTilesets()[0].firstgid;
+tiled_map.allTilesets()[0].getTexture();
+auto tile_gid = tiled_map.getTileLayer("layer_name").getTile(5, 10).gid;
+tiled_map.getTileTileset(tile_gid)->name;
+// etc
+```
+- Get properties (from map, layer, object, tile or tileset)
+```c++
+tiled_map.getProperty<std::string>("prop_name");
+tiled_map.getTileLayer("layer_name")->getProperty<bool>("prop_name");
+tiled_map.getObjectLayer("layer_name")->getEllipse(5).printProperties();
+tiled_map.getTileLayer("layer_name")->getTile(10, 5).properties->addProperty("prop_name", sf::Color(0, 0, 0));
+tiled_map.allTilesets()[0].getProperty<float>("prop_name");
+// etc
+```
 - Get objects shapes
+```c++
+// works also for any type of shape
+tiled_map.getObjectLayer("layer_name")->getPolygon(6).getShape().getPointCount();
+tiled_map.getObjectLayer("layer_name")->getEllipse(6).getShape().setFillColor(sf::Color::Red);
+//etc
+```
 
 The tilemapping module is quite big, please check its 
 [documentation](https://madour.github.io/NasNas/doc/namespacens_1_1tm.html) for more details
