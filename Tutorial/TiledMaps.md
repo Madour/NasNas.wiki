@@ -37,7 +37,7 @@ Game::Game(){
     // the objects will be drawn like how they appear in Tiled map editor
     scene->getDefaultLayer()->add(this->tiled_map.getObjectLayer("coins"));
 
-    auto* camera = createCamera("main");
+    auto* camera = createCamera("main", 0);
     camera->lookAt(scene);
     //  we can set camera limits to be the tiled map bounds
     camera->setLimitsRect({{0, 0}, sf::Vector2i(tiled_map.getSize())});

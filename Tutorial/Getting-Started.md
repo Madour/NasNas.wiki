@@ -83,13 +83,12 @@ Let's add some configurations :
 int main() {
     // configuring application window
     ns::Config::Window::title = "Title";
-    ns::Config::Window::width = 720;
-    ns::Config::Window::height = 480;
+    ns::Config::Window::size = {720, 480};
     ns::Config::Window::framerate_limit = 60;
     ns::Config::Window::cursor_visble = false;
     ns::Config::Window::vertical_sync = true;
 
-    // construction the game and running it
+    // constructing the game and running it
     Game game;
     game.run();
     return 0;

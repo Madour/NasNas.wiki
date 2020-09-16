@@ -13,16 +13,18 @@ Game::Game() {
     // Then, we add a new Layer to the scene we just created.
     // A layer is defined by its name and its render order.
     // A layer with a render order of 0 will be drawn before a render order of 1 etc
-    scene->addLayer("background", 0);
+    scene->addLayer("m_layer", 0);
     
     // Now, we have a scene that contains a layer, we can add a drawable to the layer
     // Multiple types of drawables can be added to a layer, including :
     // sf::Shape, sf::Text, sf::Sprite and ns::Drawable (for custom drawable) 
-    scene->getLayer("background")->add(new sf::CircleShape(50));
+    scene->getLayer("m_layer")->add(new sf::CircleShape(50));
 
     // The game scene is now set up, don't forget to create a Camera 
-    // and make it look at the scene
-    auto* camera = createCamera("my_camera");
+    // createCamera arguments are the name of the camera, its render order,
+    // its size (view_size by default) and the viewport ({0, 0, 1, 1} by default) 
+    auto* camera = createCamera("my_camera", 0);
+    // Make the camera look at the scene
     camera->lookAt(scene);
 }
 ```
