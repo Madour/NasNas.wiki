@@ -39,7 +39,7 @@ A few more things to know about Scene, Layer and Camera :
  - By default a drawable you add to a Layer will be managed by the Layer. If you want to manually manage a
  drawable, you can add it using `Layer::addRaw`.
  - Camera can follow any drawable using `Camera::follow` , you can also specify a frame delay to obtain 
- a smooth movement using `Camera::setFrameDelay` , finally `Camera::setLimitsRect` sets a limit.
+ a smooth movement using `Camera::setFramesDelay` , finally `Camera::setLimitsRect` sets a limit.
  
  For more informations, check the documentation for 
  [Scene](https://madour.github.io/NasNas/doc/classns_1_1Scene.html), 
