@@ -73,7 +73,8 @@ The application can be configured from the main before creating it.
 `ns::Config` is the configuration namespace that allows to do this. It contains 3 classes :
 `ns::Config::Window`, `ns::Config::Inputs`, `ns::Config::Physics`.
 
-Note that `ns::Config::Window` must be modified *only* in the main.
+Note that `ns::Config::Window` must be modified *only* in the main. Changes in `ns::Config::Window` made after
+the App is initialized will not be taken into account.
 
 Let's add some configurations : 
 
