@@ -8,4 +8,5 @@
 3. [[Resource loader and manager]]
 4. [[Spritesheet and Animation]]
 5. [[TiledMaps]]
+6. [[Logging and Debugging]]
 ***

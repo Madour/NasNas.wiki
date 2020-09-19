@@ -73,8 +73,7 @@ Game::Game() {
 
 // That's it ! Now the animation is set up, 
 // we only have to update the AnimPlayer and the Sprite
-
-Game::update() {
+void Game::update() {
     this->anim_player.update();
     this->sprite.setTextureRect(this->anim_player.getActiveFrame().rectangle);
 }
