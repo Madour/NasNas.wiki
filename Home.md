@@ -1,4 +1,4 @@
-Welcome to the NasNas wiki!
+Welcome to the wiki!
 
 1. [[Installation]]
 2. Tutorial
@@ -8,3 +8,4 @@ Welcome to the NasNas wiki!
     4. [[Spritesheet and Animation]]
     5. [[TiledMaps]]
     6. [[Logging and Debugging]]
+    7. [[Creating Entities]]

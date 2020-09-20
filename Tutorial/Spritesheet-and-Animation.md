@@ -61,7 +61,7 @@ variables to the Game class header.
 
 ```c++
 Game::Game() {
-    // insert spritesheet creation here
+    /* insert spritesheet creation here */
 
     // playing the "idle" animation in the AnimPlayer
     this->anim_player.play(spritesheet->getAnim("idle"));

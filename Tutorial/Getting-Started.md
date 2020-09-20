@@ -1,5 +1,3 @@
-In this tutorial, we will create a small game to learn how to use NasNas.
-
 > NasNas is built on top of SFML. If you are not familiar with SFML, I suggest
 > you to read its [documentation](https://www.sfml-dev.org/documentation/2.5.1/) and 
 > [tutorials](https://www.sfml-dev.org/tutorials/2.5/#graphics-module) first.
@@ -9,7 +7,7 @@ In this tutorial, we will create a small game to learn how to use NasNas.
 To create an application, you have to create a class derived from `ns::App`.
 
 To do this, create `Game.hpp` under `include` and `Game.cpp` under `src`.
-Don't forget to add these files (and any other file you will create) to CMakeList.txt.
+Don't forget to add these files (and any other file you will create) to CMakeLists.txt.
 
 Define a class named `Game`, and make it inherit from `ns::App`.
 
@@ -28,6 +26,7 @@ public:
     Game();
     void onEvent(const sf::Event& event) override ;
     void update() override ;
+};
 ```
 and `Game.cpp` : 
 
@@ -59,7 +58,7 @@ its `run()` method.
 #include "Game.hpp"
 
 int main() {
-    // construction the game and running it
+    // constructing the game and running it
     Game game;
     game.run();
     return 0;

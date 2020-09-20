@@ -1,7 +1,7 @@
 When creating a game, it can be useful to visualize variables values on screen and log data
 to the console.
 
-#### Logging
+### Logging
 
 To log data to the console, just use the `ns_LOG` macro.
 It takes as much arguments as you want, and prefix the output with file name and line 
@@ -20,7 +20,7 @@ int main() {
 
 The Logger can print built-in types (int, float, string ...), sf::Vector2, sf::Vector3, sf::Rect and sf::Color.
 
-#### Debug mode
+### Debug mode
 
 To activate "debug mode", set `ns::Config::debug` to `true`.
 

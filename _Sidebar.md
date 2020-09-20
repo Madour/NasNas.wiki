@@ -9,4 +9,5 @@
 4. [[Spritesheet and Animation]]
 5. [[TiledMaps]]
 6. [[Logging and Debugging]]
+7. [[Creating Entities]]
 ***
