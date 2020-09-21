@@ -4,14 +4,16 @@ Tile mapping one of the most common technique we can find in games.
 
 NasNas supports TiledMap rendering from Tiled tmx files exported in csv format.
 
-Almost all Tiled features are implemented, except : 
+All Tiled features are implemented, except : 
 - Isometric and hexagonal maps
 - Layers groups
 - Image layers
 - Tile objects in objectsgroups
 - Tile collisions data
 
-These features will be implemented in future versions.
+Other than those 5 items listed above, you can freely create your map level in Tiled, using
+tile flips and rotations, animated tiles, multiple tilesets, extern and embedded tilesets etc and expect it 
+to render correctly in NasNas.
 
 Loading and drawing a tiled map is effortless in NasNas, let's see an example :
 
