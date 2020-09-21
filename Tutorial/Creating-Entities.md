@@ -110,7 +110,7 @@ Player::Player() : ns::BaseEntity("Player") {
 }
 ```
 
-You can use `ns::ecs::SpriteComponent::setAnimState` and `ns::ecs::SpriteComponent::getAnimState`to play and Anim or get
+You can use `ns::ecs::SpriteComponent::setAnimState` and `ns::ecs::SpriteComponent::getAnimState`to play an Anim or get
 the name of the currently played Anim.
 
 You can also get the AnimPlayer (`ns::ecs::SpriteComponent::getAnimPlayer`) to stop, pause or resume the Anim.
@@ -131,7 +131,7 @@ this->physics()->setDirectionX(1);
 
 #### InputsComponent
 
-InputsComponent is used to link a Keyboard input to a function. The function will be called when if the key is pressed.
+InputsComponent is used to link a Keyboard input to a function. The function will be called when the key is pressed.
 
 ```c++
 this->addComponent<ns::ecs::InputsComponent>();
@@ -150,7 +150,7 @@ There are only 2 type of collisions so far : RectangleCollision and CircleCollis
 
 ```c++
 // adding a ColliderComponent, first argument is the collision type, second argument is position offset
-// the origin of Collision area is always the center
+// the origin of Collision area is always its center
 this->addComponent<ns::ecs::ColliderComponent>(new ns::ecs::RectangleCollision(10, 20), sf::Vector(0, -10));
 ```
 
