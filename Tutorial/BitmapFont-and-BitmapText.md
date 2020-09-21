@@ -38,3 +38,6 @@ bitmaptext->setPosition(50, 50);
 ```
 
 To draw it, add the text to a scene layer (since the font is black, set a white background first to see it).
+
+For more details, check [BitmapFont](https://madour.github.io/NasNas/doc/classns_1_1BitmapFont.html)
+ and [BitmaptText](https://madour.github.io/NasNas/doc/classns_1_1BitmapText.html) documentation
