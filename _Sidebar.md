@@ -1,7 +1,10 @@
 [[Home]]
+
 ***
+
 [[Installation]]
 ***
+
 **Tutorial**
 1. [[Getting Started]]
 2. [[Scene, Layers and Camera]]
@@ -10,4 +13,6 @@
 5. [[TiledMaps]]
 6. [[Logging and Debugging]]
 7. [[Creating Entities]]
+8. [[BitmapFont and BitmapText]]
+
 ***

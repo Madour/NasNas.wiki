@@ -9,3 +9,4 @@ Welcome to the wiki!
     5. [[TiledMaps]]
     6. [[Logging and Debugging]]
     7. [[Creating Entities]]
+    8. [[BitmapFont and BitmapText]]
