@@ -1,6 +1,6 @@
 BitmapFont is a font you can create from a texture.
 
-For this tutorial, let's use this (not) very beautiful 8x8 font :
+For this tutorial, let's use this 8x8 font texture:
 
 [[img/font.png \| width = 160px]]
 
