@@ -14,5 +14,6 @@
 6. [[Logging and Debugging]]
 7. [[Creating Entities]]
 8. [[BitmapFont and BitmapText]]
+9. [[Transitions]]
 
 ***
