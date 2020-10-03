@@ -15,5 +15,6 @@
 7. [[Creating Entities]]
 8. [[BitmapFont and BitmapText]]
 9. [[Transitions]]
+10. [[Custom Drawables]]
 
 ***
