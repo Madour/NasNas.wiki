@@ -1,7 +1,7 @@
-When changing game screens or levels, you will probably need a way to use a Transition.
+When changing game screens or levels, you will probably need a way to create a Transition.
 
 In NasNas, Transitions are special objects. After creating them, they are totally handled by the framework 
-(updating, rendering and destroying). Thus, Transition objects **should not be stored by the user**.
+(updating, rendering and deleting). Thus, Transition objects **should not be stored or deleted by the user**.
 
 Right now, only 2 transitions are provided out of the box (CircleOpen and Circleclose), but you can easily create
 your own transitions by inheriting the `ns::Transition` class.
@@ -57,6 +57,7 @@ Game::onEvent(const sf::Event& event) {
 Game::update() {}
 ```
 
+#### Creating a custom Transition
 
 To create your own transition, you need to inherit from `ns::Transition` and implement the `onUpdate` virtual method.
 In this method, when your transition should end, just call the `end` method.
