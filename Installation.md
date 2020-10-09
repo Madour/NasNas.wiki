@@ -26,7 +26,7 @@ NewProject
 - Copy the `NasNas.h` file to the `NewProject` folder.
 - Create the following `CMakeLists.txt` file in the `NewProject` folder :
 ```cmake
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.10)
 
 project(NewProject)
 
