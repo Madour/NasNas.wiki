@@ -1,6 +1,6 @@
 Welcome to the wiki!
 
-1. [[Installation]]
+1. [[Setting up the project|Installation]]
 2. Tutorial
     1. [[Getting Started]]
     2. [[Scene, Layers and Camera]]

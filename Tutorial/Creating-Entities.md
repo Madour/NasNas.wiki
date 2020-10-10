@@ -8,7 +8,7 @@ A BaseEntity is just a `ns::Drawable` with a name.
 
 ```c++
 // Player.hpp
-#include "../NasNas.h"
+#include <NasNas.h>
 class Player: ns::BaseEntity {
 public:
     Player();
