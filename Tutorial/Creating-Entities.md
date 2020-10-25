@@ -119,15 +119,23 @@ And of course, `ns::ecs::SpriteComponent::getDrawable` returns the Sprite used i
 
 #### PhysicsComponent
 
-PhysicsComponent defines how the entity will move, by setting a max velocity, an acceleration, a friction 
-(between (0.0, 0.0) and (1.0, 1.0)) and a mass (equals 1.0 by default).
+PhysicsComponent defines how the entity will move, by setting an acceleration, a mass and a friction 
+(between (0.0, 0.0) and (1.0, 1.0)).
 
 ```c++
 // adding a PhysicsComponent
-this->addComponent<ns::ecs::PhysicsComponent>(sf::Vector2f(3, 3), sf::Vector2f(0.1, 0.1), sf::Vector2f(1, 1));
-// setting the X direction, the Entity will start moving to the right
+this->addComponent<ns::ecs::PhysicsComponent>(sf::Vector2f(2.f, 2.f), 10.f, sf::Vector2f(1.f, 1.f));
+// setting the X direction to 1, the Entity will start moving to the right
 this->physics()->setDirectionX(1);
 ```
+
+You can also control the direction by setting the angle :
+```c++
+// this will rotate the direction vector by 2 degrees
+this->physics()->setDirectionAngle(physics()->getDirectionAngle()+2);
+``` 
+
+You can also specify the magnitude of the direction vector (e.g. `physics()->setDirectionMagnitude(2.f)`), by default equals 1.
 
 #### InputsComponent
 

@@ -95,7 +95,7 @@ int main() {
 }
 ```
 
-Now that the application is configuring, we don't need to initialize `ns::App` in `Game`constructor.
+Now that the application is configured, we don't need to initialize `ns::App` in `Game` constructor.
 It will be automatically initialized using `ns::Config` data.
 
 ```c++
