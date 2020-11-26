@@ -73,21 +73,27 @@ as template argument. You can also use the shortcuts `ns::ecs::CircleShapeCompon
 ```c++
 Player::Player() : ns::BaseEntity("Player") {
     // adding a circle shape component
-    // first argument is circle radius, second argument is position offset from Entity position
-    // ( with an offset of (0, -10), if the entity pos is (20, 20), the cicle pos will be (20, 10) )
-    this->addComponent<ns::ecs::CircleShapeComponent>(10.f, sf::Vector2f(0, -10));
-    
-    // get the first graphic component and modify its drawable
+    // first, create the shpe :
+    auto circle = sf::CirlceShape(20.f);
+    circle.setFillColor(sf::Color::Blue);
+    // then add it as a component :
+    // (second parameter is position offset of the shape relatively to the BaseEntity)  
+    this->addComponent<ns::ecs::CircleShapeComponent>(circle, sf::Vector2f(0, 10));
+    // now, you can access the component and modify the circle :
     this->graphics<ns::ecs::CircleShapeComponent>(0)->getDrawable().setFillColor(sf::Color::Yellow);
 
-    // creating a 3 points convex shape component
-    auto* convexshape = new ns::ecs::ConvexShapeComponent(this, 3);
-    convexshape->getDrawable().setPoint(0, {-5, 0});
-    convexshape->getDrawable().setPoint(1, {3, -3});
-    convexshape->getDrawable().setPoint(2, {3, 3});
+    // creating a 3 points convex shape
+    auto convexshape = sf::ConvexShape(3);
+    convexshape.setFillColor(sf::Color::Blue);
+    convexshape.setPoint(0, {-5,  0});
+    convexshape.setPoint(1, { 3, -3});
+    convexshape.setPoint(2, { 3,  3});
+    // creating the component manually, useful if you want to store it
+    auto* convexcomp = new ns::ecs::ConvexShapeComponent(this, convexshape);
     // adding the component we created (we don't need to explicit the template type here)
-    this->addComponent(convexshape);
-    this->graphics<ns::ecs::ConvexShapeComponent>(1)->getDrawable().setFillColor(sf::Color::Blue);
+    this->addComponent(convexcomp);
+    // change the component shape fill color
+    convexcomp->getDrawable().setFillColor(sf::Color::Blue);
 }
 ```
 
