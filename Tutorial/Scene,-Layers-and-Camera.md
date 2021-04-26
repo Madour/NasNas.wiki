@@ -8,24 +8,24 @@ Let's see an example to understand better how they work together (using the same
 Game::Game() {
     // To be able to draw something, we need to create a Scene
     // To do this, we use the method App::createScene that takes the Scene name as argument
-    auto* scene = this->createScene("my_scene");
+    auto& scene = this->createScene("my_scene");
     
     // Then, we add a new Layer to the scene we just created.
     // A layer is defined by its name and its render order.
     // A layer with a render order of 0 will be drawn before a render order of 1 etc
-    scene->addLayer("my_layer", 0);
+    scene.addLayer("my_layer", 0);
     
     // Now, we have a scene that contains a layer, we can add a drawable to the layer
     // Multiple types of drawables can be added to a layer, including :
     // sf::Shape, sf::Text, sf::Sprite and ns::Drawable (for custom drawable) 
-    scene->getLayer("my_layer")->add(new sf::CircleShape(50));
+    scene.getLayer("my_layer").add(new sf::CircleShape(50));
 
     // The game scene is now set up, don't forget to create a Camera 
     // createCamera arguments are the name of the camera, its render order,
-    // its size (view_size by default) and the viewport ({0, 0, 1, 1} by default) 
-    auto* camera = createCamera("my_camera", 0);
+    // its view rectangle (view_size by default) and the viewport ({0, 0, 1, 1} by default) 
+    auto& camera = createCamera("my_camera", 0);
     // Make the camera look at the scene
-    camera->lookAt(scene);
+    camera.lookAt(scene);
 }
 ```
 
