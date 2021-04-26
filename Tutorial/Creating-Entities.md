@@ -1,3 +1,5 @@
+> ### Outdated page, please refer to the examples or documentation
+
 An Entity is a game object that has a defined behavior and can interact with other objects.
 For example : player, enemies, bullets are usually entities.
 
