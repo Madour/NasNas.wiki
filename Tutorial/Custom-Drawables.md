@@ -51,5 +51,5 @@ Then, you can add a MyDrawable object to a scene and see the result :
 ```c++
 auto* my_drawable = new MyDrawable();
 my_drawable->setPosition(50, 50); 
-scene->getDefaultLayer()->add(my_drawable);
+scene.getDefaultLayer().add(my_drawable);
 ```
