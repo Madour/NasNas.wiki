@@ -21,7 +21,7 @@ First of all, add a `TiledMap` member variable to the Game class header.
 
 ```c++
 Game::Game(){
-    auto* scene = createScene("main");
+    auto& scene = createScene("main");
 
     // let's suppose we want to load the level.tmx tiled map.
     // it has 2 tile layers named bg and front, and an object layer named coins
@@ -33,25 +33,25 @@ Game::Game(){
     }
     
     // adding tile layers to the scene
-    scene->getDefaultLayer()->add(this->tiled_map.getTileLayer("bg"));
-    scene->getDefaultLayer()->add(this->tiled_map.getTileLayer("front"));
+    scene.getDefaultLayer().add(this->tiled_map.getTileLayer("bg"));
+    scene.getDefaultLayer().add(this->tiled_map.getTileLayer("front"));
     // we can also add an object layer to the Scene
     // the objects will be drawn like how they appear in Tiled map editor
-    scene->getDefaultLayer()->add(this->tiled_map.getObjectLayer("coins"));
+    scene.getDefaultLayer().add(this->tiled_map.getObjectLayer("coins"));
 
-    auto* camera = createCamera("main", 0);
-    camera->lookAt(scene);
+    auto& camera = createCamera("main", 0);
+    camera.lookAt(scene);
     //  we can set camera limits to be the tiled map bounds
-    camera->setLimitsRect({{0, 0}, sf::Vector2i(tiled_map.getSize())});
+    camera.setLimitsRect({{0, 0}, sf::Vector2i(tiled_map.getSize())});
 
 }
 
 Game::update() {
     this->tiled_map.update();
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
-        getCamera("main")->move(1, 0);
+        getCamera("main").move(1, 0);
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
-        getCamera("main")->move(0, 1);
+        getCamera("main").move(0, 1);
     // if (...) ... etc
 }
 ```
