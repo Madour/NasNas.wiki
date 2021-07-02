@@ -6,7 +6,6 @@ NasNas supports TiledMap rendering from Tiled tmx files exported in csv format.
 
 All Tiled features are implemented, except : 
 - Isometric and hexagonal maps
-- Layers groups
 - Image layers
 - Tile objects in objectsgroups
 - Tile collisions data
