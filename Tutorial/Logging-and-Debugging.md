@@ -10,7 +10,7 @@ number from where `ns_LOG` was called.
 For example, the following program will output : `[3|main.cpp] Hello world 5 Vector(5, 1)`.
 
 ```c++ 
-#include <NasNas.h>
+#include <NasNas/Core.hpp>
 int main() {
     ns_LOG("Hello world", 5, sf::Vector2i(5, 1));
     return 0;

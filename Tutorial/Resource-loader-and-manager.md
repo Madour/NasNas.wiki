@@ -5,6 +5,9 @@ NasNas provides a simple way to load and access your resources (textures and fon
 This can be done by using the `Res` class. Let's see how it is used with an example :
 
 ```c++
+#include <NasNas/Reslib.hpp>
+#include "Game.hpp"
+
 int main() {
     // First thing to do is to load your resources
     // by specifying the folder name of your assets directory

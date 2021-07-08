@@ -19,7 +19,7 @@ Define a class named `Game`, and make it inherit from `ns::App`.
 Your `Game.hpp` file should look like this:
 ```c++
 #pragma once
-#include <NasNas.h>
+#include <NasNas/Core.hpp>
 
 class Game: public ns::App {
 public:

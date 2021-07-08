@@ -9,6 +9,7 @@ your own transitions by inheriting the `ns::Transition` class.
 Let's look at an example using Circle transitions :
 
 ```c++
+#include <NasNas/NasNas>
 Game::Game() {
     // setting Window clear color to white so we can actually see the transition
     this->getWindow().setClearColor(sf::Color::White);

@@ -18,6 +18,7 @@ Loading and drawing a tiled map is effortless in NasNas, let's see an example :
 First of all, add a `TiledMap` member variable to the Game class header.
 
 ```c++
+#include <NasNas/Tilemapping.hpp>
 Game::Game(){
     auto& scene = createScene("main");
 
