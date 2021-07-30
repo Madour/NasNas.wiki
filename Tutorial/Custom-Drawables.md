@@ -1,14 +1,15 @@
 Creating a custom Drawable can be handy to group multiples sprites or shapes as one object.
 
-`ns::Drawable` has 2 virtual methods to override : 
- - `sf::Vector2f getPosition()` : should return the position of the drawable
- - `ns::FloatRect getGlobalBounds()` : should return the *correct* global bounds of your drawable
- - `void draw(sf::RenderTarget&, sf::RenderStates) const` : the SFML draw method
- 
+To do so, you have to inherit from `sf::Drawable` and implement the virtual `draw` mehtod.
+
+If you want to take advantae of the `ySort` method of scene Layers, you also have to implement a `getPosition` method.
+
+Finally, to take advantage of efficient rendering, you can implementa `getGlobalBounds` or `getBounds` method.
+
 Let's see an example, a custom drawable composed by a circle and a rectangle :
 
 ```c++
-class MyDrawable : public ns::Drawable {
+class MyDrawable : public sf::Drawable {
     sf::CircleShape circle;
     sf::RectangleShape rect;
 public:
@@ -24,11 +25,11 @@ public:
         rect.setPosition(x + 10, y - 10);
     }
     
-    sf::Vector2f getPosition() override {
+    sf::Vector2f getPosition() {
         return circle.getPosition();
     }
     
-    ns::FloatRect getGlobalBounds() override {
+    ns::FloatRect getGlobalBounds() {
         // compute the global bounds of circle and rect union
         ns::FloatRect circle_gb{circle.getGlobalBounds()};
         ns::FloatRect rect_gb{rect.getGlobalBounds()};
