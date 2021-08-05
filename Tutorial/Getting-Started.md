@@ -35,7 +35,7 @@ and `Game.cpp` :
 
 // Game constructor initializes ns::App with 
 // window title, window width and window height parameters
-Game::Game() : ns::App("Title", 720, 480)
+Game::Game() : ns::App("Title", {720, 480})
 {}
 
 // close the window when the X button is clicked 
@@ -48,7 +48,7 @@ void Game::onEvent(const sf::Event& event) {
 void Game::update() {}
 ```
 
-`ns::App` constructors can take multiple arguments, like resolution, view width and height, fps, ups.
+`ns::App` constructors can take multiple arguments, like resolution, scale, fps, ups.
 Check the [documentation](https://madour.github.io/NasNas/doc/classns_1_1App.html#a5b4aee8a2a32359501df326af750c6ec) for more details.
 
 Now, you need to run the application. In `main.cpp`, create an instance of `Game` and call
@@ -67,13 +67,7 @@ int main() {
 
 ### Configuring your application
 
-The application can be configured from the main before creating it.
-
-`ns::Config` is the configuration namespace that allows to do this. It contains 3 classes :
-`ns::Config::Window`, `ns::Config::Inputs`, `ns::Config::Physics`.
-
-Note that `ns::Config::Window` must be modified *only* in the main. Changes in `ns::Config::Window` made after
-the App is initialized will not be taken into account.
+The application can be configured from the main before creating it by creating a `ns::AppConfig`.
 
 Let's add some configurations : 
 
@@ -81,31 +75,35 @@ Let's add some configurations :
 #include "Game.hpp"
 
 int main() {
-    // configuring application window
-    ns::Config::Window::title = "Title";
-    ns::Config::Window::size = {720, 480};
-    ns::Config::Window::framerate_limit = 60;
-    ns::Config::Window::cursor_visble = false;
-    ns::Config::Window::vertical_sync = true;
+    // configure application window
+    ns::AppConfig config;
+    config.title = "Title";
+    config.resolution = {720, 480};
+    config.frame_rate = 60;
+    config.cursor_visble = false;
+    config.vertical_sync = true;
+    
+    // don't forget to update the settings
+    ns::Settings::setConfig(config);
 
-    // constructing the game and running it
+    // construct the game and running it
     Game game;
     game.run();
+
     return 0;
 }
 ```
 
 Now that the application is configured, we don't need to initialize `ns::App` in `Game` constructor.
-It will be automatically initialized using `ns::Config` data.
 
 ```c++
 // Game.cpp : Game constructor. 
-// ns::App is initialized automatically using ns::Config data
+// ns::App is initialized automatically using ns::Settings data
 Game::Game()
 {}
 ```
 
-See the [documentation](https://madour.github.io/NasNas/doc/classns_1_1Config.html) for more informations about `ns::Config`.
+See the [documentation](https://madour.github.io/NasNas/doc/classns_1_1AppConfig.html) for more information about `ns::AppConfig`.
 
 
 ### Design of the framework
@@ -115,7 +113,8 @@ they are no more used. To avoid deleting already deleted objects and thus avoid 
 application, there are some precautions to take :
 
 * If a method name starts with `add`, it means the pointer passed as argument will be managed by the framework.
-It means you must not delete manually that pointer.
+It means you must not delete manually that pointer (`addRaw` method tells the framework to **not** manage the pointer,
+the user is the owner) 
 
 * Some methods return a raw pointer. Don't do anything fancy with them like deleting or 
 making them shared.
