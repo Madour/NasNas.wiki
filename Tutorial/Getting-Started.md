@@ -103,7 +103,7 @@ Game::Game()
 {}
 ```
 
-See the [documentation](https://madour.github.io/NasNas/doc/classns_1_1AppConfig.html) for more information about `ns::AppConfig`.
+See the [documentation](https://madour.github.io/NasNas/doc/structns_1_1AppConfig.html) for more information about `ns::AppConfig`.
 
 
 ### Design of the framework
