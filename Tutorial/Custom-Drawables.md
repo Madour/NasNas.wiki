@@ -2,9 +2,9 @@ Creating a custom Drawable can be handy to group multiples sprites or shapes as 
 
 To do so, you have to inherit from `sf::Drawable` and implement the virtual `draw` mehtod.
 
-If you want to take advantae of the `ySort` method of scene Layers, you also have to implement a `getPosition` method.
+If you want to take advantage of the `ySort` method of scene Layers, you also have to implement a `getPosition` method.
 
-Finally, to take advantage of efficient rendering, you can implementa `getGlobalBounds` or `getBounds` method.
+Finally, to take advantage of smart rendering, you can implement a `getGlobalBounds` or `getBounds` method.
 
 Let's see an example, a custom drawable composed by a circle and a rectangle :
 
