@@ -31,13 +31,10 @@ public:
     
     ns::FloatRect getGlobalBounds() {
         // compute the global bounds of circle and rect union
-        ns::FloatRect circle_gb{circle.getGlobalBounds()};
-        ns::FloatRect rect_gb{rect.getGlobalBounds()};
-        float left = std::min(circle_gb.left, rect_gb.left);
-        float top = std::min(circle_gb.top, rect_gb.top);
-        float right = std::max(circle_gb.right(), rect_gb.right());
-        float bottom = std::min(circle_gb.bottom(), rect_gb.bottom());
-        return ns::FloatRect(left, top, right-left, bottom-top);
+        return ns::utils::computeBounds({
+            circle.getGlobalBounds(),
+            rect.getGlobalBounds()
+        });
     }
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override {

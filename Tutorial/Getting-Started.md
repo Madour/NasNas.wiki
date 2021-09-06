@@ -108,7 +108,7 @@ See the [documentation](https://madour.github.io/NasNas/doc/structns_1_1AppConfi
 
 ### Design of the framework
 
-NasNas relies often on smart pointer, which are useful to automatically delete objects when
+NasNas often relies on smart pointer, which are useful to automatically delete objects when
 they are no more used. To avoid deleting already deleted objects and thus avoid crashes in your 
 application, there are some precautions to take :
 
