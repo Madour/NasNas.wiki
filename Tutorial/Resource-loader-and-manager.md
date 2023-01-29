@@ -37,29 +37,31 @@ assets
 └─ font.ttf
 ```
 
-`getTexture` and `getFont` return respectively a `sf::Texture` reference and a `sf::Font` reference.
+`Res::getTexture` and `Res::getFont` return references to the resource (respectively `sf::Texture&` and `sf::Font&`).
 
 ```c++
 Game::Game() : ns::App("Title", 720, 480){
-    auto* scene = this->createScene("my_scene");
-    scene->addLayer("background", 0);
-    auto* camera = createCamera("my_camera");
-    camera->lookAt(scene);
+    auto& scene = this->createScene("my_scene");
 
-    // creating a Sprite using the player.png texture
+    auto& camera = this->createCamera("my_camera", 0);
+    camera.lookAt(scene);
+
+    // create a Sprite using the player.png texture
     auto* player = new sf::Sprite(ns::Res::in("sprites").getTexture("player.png"));
-    // you can acces nested folders by chaining `in` calls
+
+    // you can access nested folders by chaining `ns::Res::in` calls
     auto* btn = new sf::Sprite(ns::Res::in("sprites").in("UI").getTexture("button.png"));
+
     // alternatively, you can directly specify the full path like this :
     auto* enemy = new sf::Sprite(ns::Res::getTexture("sprites/enemy.png"));
 
-    // creating a Text using the font.ttf font
+    // Create a Text using the font.ttf font
     auto* text = new sf::Text("Hello world", ns::Res::getFont("font.ttf"));
 
     // don't forget to add the drawables to a Scene layer
-    scene->getLayer(0)->add(player);
-    scene->getLayer(0)->add(enemy);
-    scene->getLayer(0)->add(text);
+    scene.getDefaultLayer().add(player);
+    scene.getDefaultLayer().add(enemy);
+    scene.getDefaultLayer().add(text);
 }
 ```
 
