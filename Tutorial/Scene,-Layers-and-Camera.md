@@ -10,21 +10,21 @@ Game::Game() {
     // To do this, we use the method App::createScene that takes the Scene name as argument
     auto& scene = this->createScene("my_scene");
     
-    // Then, we add a new Layer to the scene we just created.
-    // A layer is defined by its name and its render order.
-    // A layer with a render order of 0 will be drawn before a render order of 1 etc
-    scene.addLayer("my_layer", 0);
+    // Then, we create new Layers in the scene.
+    scene.createLayers("my_layer_one", "my_layer_two);
     
     // Now, we have a scene that contains a layer, we can add a drawable to the layer
     // Multiple types of drawables can be added to a layer, including :
-    // sf::Shape, sf::Text, sf::Sprite and ns::Drawable (for custom drawable) 
-    scene.getLayer("my_layer").add(new sf::CircleShape(50));
+    // sf::Shape, sf::Text, ns::BitmapText, sf::Sprite, ns::ParticleSystem, ns::SpriteBatch, ns::ui::Widget and more
+    scene.getLayer("my_layer_one").add(new sf::CircleShape(50));
 
     // The game scene is now set up, don't forget to create a Camera 
     // createCamera arguments are the name of the camera, its render order,
-    // its view rectangle (view_size by default) and the viewport ({0, 0, 1, 1} by default) 
-    auto& camera = createCamera("my_camera", 0);
-    // Make the camera look at the scene
+    // its view rectangle (view_size by default) and its viewport ({0, 0, 1, 1} by default) 
+    // A camera with a render order of 0 will be drawn before a render order of 1 etc
+    auto& camera = this->createCamera("my_camera", 0);
+
+    // Make the camera look at the scene to render its content
     camera.lookAt(scene);
 }
 ```
@@ -39,7 +39,7 @@ A few more things to know about Scene, Layer and Camera :
  - By default a drawable you add to a Layer will be managed by the Layer. If you want to manually manage a
  drawable, you can add it using `Layer::addRaw`.
  - Camera can follow any drawable using `Camera::follow` , you can also specify a frame delay to obtain 
- a smooth movement using `Camera::setFramesDelay` , finally `Camera::setLimitsRect` sets a limit.
+ a smooth movement using `Camera::setFramesDelay` , finally `Camera::setLimitsRect` limits camera movement to a specified rectangle.
  
  For more informations, check the documentation for 
  [Scene](https://madour.github.io/NasNas/doc/classns_1_1Scene.html), 
