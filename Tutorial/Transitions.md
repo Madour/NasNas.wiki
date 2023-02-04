@@ -1,9 +1,14 @@
 When changing game screens or levels, you will probably need a way to create a Transition.
 
-In NasNas, Transitions are special objects. After creating them, they are totally handled by the framework 
-(updating, rendering and deleting). Thus, Transition objects **should not be stored or deleted by the user**.
+Thankfully, the `ns::App` class provides a very simple way of starting transitions, simply by calling the template method
 
-Right now, only 2 transitions are provided out of the box (CircleOpen and Circleclose), but you can easily create
+```c++
+ns::App::startTransition<TransitionType>(args...);
+```
+
+where `TransitionType` is a class derived from `ns::Transition`.
+
+Two custom transitions are provided out of the box (CircleOpen and Circleclose), but you can easily create
 your own transitions by inheriting the `ns::Transition` class.
 
 Let's look at an example using Circle transitions :
@@ -18,11 +23,13 @@ Game::Game() {
 Game::onEvent(const sf::Event& event) {
     if (event.type == sf::Event::Closed) 
         this->getWindow().close();
+
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::T)
-            (new ns::transition::CircleClose())->start();
+            this->startTransition<ns::transition::CircleClose>();
+
         if (event.key.code == sf::Keyboard::Y)
-            (new ns::transition::CircleOpen())->start();      
+            this->startTransition<ns::transition::CircleOpen>();
     }
 }
 
@@ -32,7 +39,7 @@ Game::update() {}
 Pressing T or Y keys will start a CircleClose or CircleOpen transition, it is that simple ! 
 
 Let's say we want to switch game screen when the CircleClose transition ends, and then directly play a CircleOpen
-transition; we can do this by using the `setOnEndCallback` method that takes a lambda function as argument:
+transition; we can do this by using the `onEnd` method that takes a lambda function as argument:
 
 ```c++
 Game::Game() {
@@ -42,14 +49,13 @@ Game::Game() {
 Game::onEvent(const sf::Event& event) {
     if (event.type == sf::Event::Closed) 
         this->getWindow().close();
+    
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::T) {
-            auto* tr = new ns::transition::CircleClose();
-            tr->start();
-            tr->setOnEndCallback([&](){
+            this->startTransition<ns::transition::CircleClose>().onEnd([&]() {
                 // load next level, change game screen ...etc  here
                 this->getWindow().setClearColor(sf::Color::Green);
-                (new ns::transition::CircleOpen())->start();
+                this->startTransition<ns::transition::CircleOpen>();
             });
         }
     }
@@ -105,9 +111,7 @@ public:
 ``` 
 
 ***Note :*** `ns::Transition` inherits from `ns::AppComponent`, which means it can access
-the main App methods by using the `ns::Transition::app` property.
+the main App methods by using the `app()` property (e.g. `app().getCamera("main")`).
 
 Transitions offer a lot of flexibility and are a powerful tool to create easily customized transitions
 for your game.
-
-For more details, see the [documentation](https://madour.github.io/NasNas/doc/classns_1_1Transition.html).
