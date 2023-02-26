@@ -11,7 +11,7 @@ Game::Game() {
     auto& scene = this->createScene("my_scene");
     
     // Then, we create new Layers in the scene.
-    scene.createLayers("my_layer_one", "my_layer_two);
+    scene.createLayers("my_layer_one", "my_layer_two");
     
     // Now, we have a scene that contains a layer, we can add a drawable to the layer
     // Multiple types of drawables can be added to a layer, including :
